@@ -8,6 +8,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {},
-  "description": ""
+  "description": "Caracteres de cada parte",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CaioDare2010/Pacotes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CaioDare2010/Pacotes/issues"
+  },
+  "homepage": "https://github.com/CaioDare2010/Pacotes#readme",
+  "dependencies": {
+    "mssql": "^12.2.0"
+  }
 }

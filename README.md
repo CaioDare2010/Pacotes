@@ -1,4 +1,4 @@
-Itens necéssarios
+Caracteres de cada parte
 
 ## Moradores
 - idMorador
