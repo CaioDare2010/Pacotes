@@ -1,4 +1,5 @@
 const pacoteModel = {
+    //Lista de todos os pacotes
     buscarPacotes:async ()=>{
         try {
             const pool=await getConnection();
@@ -15,6 +16,7 @@ const pacoteModel = {
 
     },
 
+    //Busca por um pacote especifico 
     buscarPacote: async  (idPacote) => {
         try {
              const pool = await getConnection();
@@ -34,6 +36,7 @@ const pacoteModel = {
         }
     },
 
+    //Cadastro de pacotes no banco de dados
     cadastrarPacote: async (idPacote, idMorador, descricaoPacote, dataEntrega, dataResgate, descricaoRemetente, status) => {
         try {
             
@@ -57,12 +60,13 @@ const pacoteModel = {
         }
     },
 
+    //Mudança de status no banco de dados
     atulizarPacote: async (idPacote, idMorador, descricaoPacote, dataEntrega, dataResgate, descricaoRemetente, status) => {
         try {
             const pool = await getConnection();
 
             const querySQL = `
-                UPDATE Produtos
+                UPDATE Pacotes
                 SET idPacote = @idPacote
                     idMorador = @idMorador
                     descricaoPacote = @descricaoPacote

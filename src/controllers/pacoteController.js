@@ -2,6 +2,7 @@ const {pacoteModel} =require("../models/pacoteModel");
 
 const pacoteController ={
     
+    //Lista de Pacotes registrados
     listarPacotes: async (req, res)=>{
         try {
             const pacotes= await pacoteModel.buscarTodos();
@@ -12,6 +13,7 @@ const pacoteController ={
             
         }
     },
+    //Criação de pacotes
 criaPacote: async (req, res)=>{
         try {
 
@@ -21,7 +23,7 @@ criaPacote: async (req, res)=>{
                 return res.status(400).json({erro: 'Campos obrigatorios não preenchidos!'});
            }
 
-           await produtoModel.inserirProduto(nomeProduto, precoProduto);
+           await pacoteModel.inserirPacote(idPacote, idMorador, descricaoPacote, dataEntrega, descricaoRemetente, status);
            res.status(201).json({message: 'Pacote cadastrado com sucesso!'});
             
         } catch (error) {
@@ -29,6 +31,7 @@ criaPacote: async (req, res)=>{
             res.status(500).json({erro: 'Erro ao cadatrar pacote.'});
         }
     }, 
+    //Mudança de status do pacote
     atualizarPacote: async (req, res) => {
         try {
             
@@ -45,7 +48,7 @@ criaPacote: async (req, res)=>{
 
             const statusAtualizado = status ?? pacoteAtual.status
             
-            await pacoteModel.atualizarPacote(idPacote, status);
+            await pacoteModel.atualizarPacote(idPacote, statusAtualizado);
 
             res.status(200).json({message:"Pacote atualizado com Sucesso!"})
 
